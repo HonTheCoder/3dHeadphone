@@ -82,8 +82,11 @@ export default function ImmersiveScrollExperience() {
   // Desktop-only eased wheel scrolling, synchronized to the existing GSAP ticker.
   // Native touch scrolling and reduced-motion preferences remain unchanged.
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-        window.matchMedia('(pointer: coarse)').matches) return
+    // Native scrolling must win on phones, tablets, and touch laptops.
+    const hasTouch = navigator.maxTouchPoints > 0 ||
+      window.matchMedia('(any-pointer: coarse)').matches ||
+      window.matchMedia('(hover: none)').matches
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || hasTouch) return
 
     gsap.registerPlugin(ScrollTrigger)
     const lenis = new Lenis({

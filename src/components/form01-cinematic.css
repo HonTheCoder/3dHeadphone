@@ -1474,3 +1474,38 @@ body:has(.nova-experience) header a:hover { color: #e2ae87; }
 }
 /* The dialog is portaled to document.body and must always sit above Lenis/3D layers. */
 body > .form-inspect-overlay { z-index: 2147483000; }
+
+/* FORM01_MOBILE_NATIVE_SCROLL_RECOVERY_V1
+   Ordinary page scrolling owns touch swipes. The dedicated 360-degree inspector
+   lives in a separate portal and retains its independent touch controls. */
+@media (any-pointer: coarse), (hover: none) {
+  .nova-experience,
+  .nova-experience .film-stage,
+  .nova-experience .film-chapters,
+  .nova-experience .film-chapter {
+    touch-action: pan-y pinch-zoom;
+  }
+
+  /* The ordinary scroll-story model should not capture touch gestures. */
+  .nova-experience .film-stage .film-product,
+  .nova-experience .film-stage .film-product canvas {
+    pointer-events: none !important;
+    touch-action: pan-y pinch-zoom !important;
+  }
+
+  /* Let swipes start on any scene, including text and empty space. */
+  .nova-experience .film-chapters,
+  .nova-experience .film-chapter {
+    pointer-events: auto;
+  }
+
+  /* Keep taps, selectors and links usable. */
+  .nova-experience .nova-cta,
+  .nova-experience .form-finish-selector,
+  .nova-experience .form-finish-option,
+  .nova-experience .form-inspect-open,
+  .nova-experience .form01-sound-toggle {
+    pointer-events: auto;
+    touch-action: manipulation;
+  }
+}
